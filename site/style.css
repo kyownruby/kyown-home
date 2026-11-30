@@ -22,6 +22,7 @@
   --x-bg: #F1EFE8;         --x-title: #2C2C2A;       --x-sub: #5F5E5A;
   --mag-bg: #FAEEDA;       --mag-title: #412402;     --mag-sub: #854F0B;
   --free-bg: #EAF3DE;      --free-title: #173404;    --free-sub: #3B6D11;
+  --member-bg: #EEEDFE;    --member-title: #26215C;  --member-sub: #534AB7;
 
   /* Characters カード */
   --kyown-bg: #FBEAF0;     --kyown-ring: #F4C0D1;    --kyown-title: #4B1528;  --kyown-sub: #993556;
@@ -346,6 +347,10 @@ body {
 .card-free     { background: var(--free-bg); }
 .card-free .card-title { color: var(--free-title); }
 .card-free .card-sub   { color: var(--free-sub); }
+
+.card-membership { background: var(--member-bg); }
+.card-membership .card-title { color: var(--member-title); }
+.card-membership .card-sub   { color: var(--member-sub); }
 
 /* ---------- Characters カード ---------- */
 

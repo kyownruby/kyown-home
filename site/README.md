@@ -11,7 +11,7 @@
 | `script.js` | 桜の花びらの生成（ランダム配置） |
 | `favicon.ico` | ファビコン（16/32/48を同梱） |
 | `assets/top.png` | OGP画像（1200×630・SNSシェア用） |
-| `assets/icon/` | 画像置き場（トップ画像 `top.webp` ＋ キャラアイコン4人分） |
+| `assets/icon/` | 画像置き場（トップ画像 `top.webp` ＋ キャラアイコン4人分の元画像と縮小版） |
 
 ## テキストの差し替え方
 
@@ -34,6 +34,11 @@
 - タイトル横の外部リンクアイコン（`.ext-icon` の SVG）もそのまま残す
 - グリッドは**2カラムのまま変更しない**。カードが奇数枚になって最終行の右側が
   空いても、詰めたり全幅にしたりせず、そのままにする（次に追加したときに埋まるため）
+
+## games にゲームを追加するとき
+
+tools と同じ書き方・同じルール（2カラムのまま、末尾に順番に足す、外部リンクの属性とアイコンを残す）。
+カードのクラスも tools と同じ `card card-tool` を使う。
 
 ## gallery（キャラ別ギャラリー）
 
@@ -111,16 +116,32 @@ im.resize((1600, round(h*1600/w)), Image.LANCZOS).save('site/assets/gallery/kyow
 
 ### キャラアイコン（反映済み）
 
-`site/assets/icon/` の画像を characters セクションで使用中：
+`site/assets/icon/` の縮小版（264×264・WebP）を characters セクションで使用中：
 
 | ファイル | 使用箇所 |
 | --- | --- |
-| `kyown_icon.png` | きょん（1行目・横幅いっぱい） |
-| `mia_icon.png` | ミア |
-| `rain_icon.png` | レイン |
-| `shiori_icon.png` | しおり |
+| `kyown_icon_s.webp` | きょん（1行目・横幅いっぱい） |
+| `mia_icon_s.webp` | ミア |
+| `rain_icon_s.webp` | レイン |
+| `shiori_icon_s.webp` | しおり |
 
-差し替えるときは、同じファイル名で上書きするだけでOK。
+表示は88pxの丸なので、高解像度の画面でもきれいに見える3倍（264px）にしている。
+元画像（`○○_icon.png`・1920px）は1枚約3MBあるため、ページでは直接使わない
+（`kyown_icon.png` は favicon の元画像としても使うので残しておく）。
+
+### 差し替え方
+
+元画像 `○○_icon.png` を同名で上書きしたあと、次のコマンドで縮小版を作り直す：
+
+```bash
+python3 -c "
+from PIL import Image
+for n in ['kyown','mia','rain','shiori']:
+    im = Image.open(f'site/assets/icon/{n}_icon.png').convert('RGBA')
+    im.resize((264,264), Image.LANCZOS).save(f'site/assets/icon/{n}_icon_s.webp', 'WEBP', quality=90)
+"
+```
+
 正方形の画像を想定（丸く切り抜かれて表示される）。
 
 ### トップ画像（反映済み）
